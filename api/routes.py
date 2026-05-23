@@ -5,7 +5,6 @@ from pydantic import BaseModel
 router = APIRouter()
 
 
-
 class RequestData(BaseModel):
     query: str
     context: dict = None
@@ -25,7 +24,6 @@ async def process_request_endpoint(request_data: RequestData):
 
         return {"response": final_response}
 
-    
     
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))

@@ -16,7 +16,6 @@ class APIError(BaseModel):
     type: str
     message: str
     code: Optional[int] = None
-
 async def call_llm_api(prompt: str) -> Optional[str]:
     """
     Асинхронный вызов OpenAI API с таймаутом, детальной обработкой ошибок и кешированием.
@@ -53,7 +52,6 @@ async def call_llm_api(prompt: str) -> Optional[str]:
         
         logger.info("LLM API call successful", extra={"event": "llm_call_success", "response_length": len(content)})
         return content
-        
     except openai.APIConnectionError as e:
         logger.error("LLM API connection error", extra={
             "event": "llm_call_error", 
@@ -61,7 +59,6 @@ async def call_llm_api(prompt: str) -> Optional[str]:
             "error": str(e)
         })
         return None
-        
     except openai.APITimeoutError as e:
         logger.error("LLM API timeout", extra={
             "event": "llm_call_error", 
@@ -70,7 +67,6 @@ async def call_llm_api(prompt: str) -> Optional[str]:
             "error": str(e)
         })
         return None
-        
     except openai.AuthenticationError as e:
         logger.error("LLM API authentication failed", extra={
             "event": "llm_call_error", 
@@ -78,7 +74,6 @@ async def call_llm_api(prompt: str) -> Optional[str]:
             "error": str(e)
         })
         return None
-        
     except openai.BadRequestError as e:
         logger.error("LLM API bad request", extra={
             "event": "llm_call_error", 
@@ -86,7 +81,6 @@ async def call_llm_api(prompt: str) -> Optional[str]:
             "error": str(e)
         })
         return None
-        
     except Exception as e:
         logger.error("Unexpected error during LLM API call", extra={
             "event": "llm_call_error", 
@@ -97,14 +91,11 @@ async def call_llm_api(prompt: str) -> Optional[str]:
         return None
 
 
-
 def build_prompt(system_message: str, user_message: str) -> str:
     """
     Формирование промпта из system и user сообщений.
     """
     return f"<|system|>\n{system_message}<|/system|>\n<|user|>\n{user_message}<|/user|>\n<|assistant|>"
-
-
 
 async def generate_response(processed_data: Dict[str, Any]) -> str:
     """

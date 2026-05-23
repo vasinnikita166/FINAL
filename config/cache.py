@@ -5,8 +5,6 @@ from config.settings import settings
 
 
 @dataclass
-
-
 class CacheEntry:
     result: Any
     timestamp: datetime
@@ -60,7 +58,6 @@ class InMemoryCache:
         for key in expired_keys:
             del self.cache[key]
 
-
-
+    
 # Создаем экземпляр кеша
 llm_cache = InMemoryCache(default_ttl=settings.CACHE_TTL)
