@@ -2,6 +2,7 @@ import os
 from pydantic_settings import BaseSettings
 from typing import Optional
 
+
 class Settings(BaseSettings):
     PROJECT_NAME: str = "LLM Service API"
     API_PREFIX: str = "/api/v1"
@@ -26,4 +27,7 @@ class Settings(BaseSettings):
         env_file = ".env"
         env_file_encoding = "utf-8"
 
+
 settings = Settings()
+
+

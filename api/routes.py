@@ -1,7 +1,10 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
+
 router = APIRouter()
+
+
 
 class RequestData(BaseModel):
     query: str
@@ -19,8 +22,10 @@ async def process_request_endpoint(request_data: RequestData):
         
         # Генерация ответа через LLM
         final_response = generate_response(result)
-        
+
         return {"response": final_response}
+
+    
     
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))

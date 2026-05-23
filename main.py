@@ -5,6 +5,7 @@ import logging.config
 import json
 from config.settings import settings
 
+
 # Настройка логирования
 LOGGING_CONFIG = {
     "version": 1,
@@ -33,19 +34,25 @@ LOGGING_CONFIG = {
 def setup_logging():
     logging.config.dictConfig(LOGGING_CONFIG)
 
+
 setup_logging()
 
+
 app = FastAPI(title=settings.PROJECT_NAME)
+
 
 @app.on_event("startup")
 async def startup_event():
     logger = logging.getLogger(__name__)
     logger.info("Application startup", extra={"event": "startup"})
 
+
+
 @app.on_event("shutdown")
 async def shutdown_event():
     logger = logging.getLogger(__name__)
     logger.info("Application shutdown", extra={"event": "shutdown"})
+
 
 @app.middleware("http")
 async def log_requests(request: Request, call_next):
@@ -73,6 +80,7 @@ async def log_requests(request: Request, call_next):
 from api.routes import router as api_router
 app.include_router(api_router, prefix=settings.API_PREFIX)
 
+
 # Глобальный обработчик ошибок
 @app.exception_handler(HTTPException)
 async def http_exception_handler(request: Request, exc: HTTPException):
@@ -88,6 +96,8 @@ async def http_exception_handler(request: Request, exc: HTTPException):
         content={"error": exc.detail}
     )
 
+
+
 @app.exception_handler(Exception)
 async def unhandled_exception_handler(request: Request, exc: Exception):
     logger = logging.getLogger(__name__)
@@ -101,6 +111,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
         status_code=500,
         content={"error": "Internal server error"}
     )
+
 
 if __name__ == "__main__":
     import uvicorn

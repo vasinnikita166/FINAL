@@ -3,10 +3,14 @@ from datetime import datetime, timedelta
 from dataclasses import dataclass
 from config.settings import settings
 
+
 @dataclass
+
+
 class CacheEntry:
     result: Any
     timestamp: datetime
+
 
 class InMemoryCache:
     def __init__(self, default_ttl: int = 3600):
@@ -55,6 +59,8 @@ class InMemoryCache:
         ]
         for key in expired_keys:
             del self.cache[key]
+
+
 
 # Создаем экземпляр кеша
 llm_cache = InMemoryCache(default_ttl=settings.CACHE_TTL)

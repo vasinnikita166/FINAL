@@ -7,8 +7,10 @@ from pydantic import BaseModel
 from config.settings import settings
 from config.cache import llm_cache
 
+
 # Настройка логгера
 logger = logging.getLogger(__name__)
+
 
 class APIError(BaseModel):
     type: str
@@ -94,11 +96,15 @@ async def call_llm_api(prompt: str) -> Optional[str]:
         })
         return None
 
+
+
 def build_prompt(system_message: str, user_message: str) -> str:
     """
     Формирование промпта из system и user сообщений.
     """
     return f"<|system|>\n{system_message}<|/system|>\n<|user|>\n{user_message}<|/user|>\n<|assistant|>"
+
+
 
 async def generate_response(processed_data: Dict[str, Any]) -> str:
     """
