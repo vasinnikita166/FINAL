@@ -5,7 +5,6 @@ import logging.config
 import json
 from config.settings import settings
 
-
 # Настройка логирования
 LOGGING_CONFIG = {
     "version": 1,
@@ -40,12 +39,10 @@ setup_logging()
 
 app = FastAPI(title=settings.PROJECT_NAME)
 
-
 @app.on_event("startup")
 async def startup_event():
     logger = logging.getLogger(__name__)
     logger.info("Application startup", extra={"event": "startup"})
-
 
 
 @app.on_event("shutdown")
@@ -97,7 +94,6 @@ async def http_exception_handler(request: Request, exc: HTTPException):
     )
 
 
-
 @app.exception_handler(Exception)
 async def unhandled_exception_handler(request: Request, exc: Exception):
     logger = logging.getLogger(__name__)
@@ -111,7 +107,6 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
         status_code=500,
         content={"error": "Internal server error"}
     )
-
 
 if __name__ == "__main__":
     import uvicorn
